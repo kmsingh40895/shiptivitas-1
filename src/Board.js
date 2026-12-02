@@ -21,6 +21,28 @@ export default class Board extends React.Component {
       complete: React.createRef(),
     }
   }
+  componentDidMount() {
+    const containers = [
+      this.swimlanes.backlog.current,
+      this.swimlanes.inProgress.current,
+      this.swimlanes.complete.current,
+    ];
+    const drake = Dragula(containers);
+
+    drake.on('drop', (el, target) => {
+      if (!target) return;
+      el.classList.remove('Card-grey', 'Card-blue', 'Card-green');
+
+      const laneText = target.innerText || '';
+      if (laneText.includes('Backlog')) {
+        el.classList.add('Card-grey');
+      } else if (laneText.includes('In Progress')) {
+        el.classList.add('Card-blue');
+      } else if (laneText.includes('Complete')) {
+        el.classList.add('Card-green');
+      }
+    });
+  }
   getClients() {
     return [
       ['1','Stark, White and Abbott','Cloned Optimal Architecture', 'in-progress'],
